@@ -58,7 +58,7 @@ export const personas: Record<Persona['id'], Persona> = {
     savings: '$0',
     goal: {
       title: 'Save up for a car',
-      amount: '$3,134.25',
+      amount: '$3,000',
       progressLabel: '$0 Saved',
       remainingLabel: '100% Remaining',
       progress: 0,
