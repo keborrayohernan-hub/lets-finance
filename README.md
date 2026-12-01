@@ -1,6 +1,6 @@
 # Let's Finance (Expo)
 
-An Expo (React Native) build of every screen on the **Redo of Screens** page of the "Adding AI" Figma file. It uses the design's colors, type styles, spacing, icons and images.
+An Expo (React Native) build of every screen on the **Redo of Screens** page of the "FINAL SCREENS (WITH FRAMES)" Figma file. It uses the design's colors, type styles, spacing, icons and images.
 
 ## Run it
 

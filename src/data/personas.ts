@@ -18,7 +18,9 @@ export type Persona = {
   totalBalance: string;
   checking: string;
   savings: string;
-  goal: { title: string; amount: string; original: string; progressLabel: string; remainingLabel: string; progress: number };
+  /** Masked card number shown on the balance card. */
+  cardLabel: string;
+  goal: { title: string; amount: string; original?: string; progressLabel: string; remainingLabel: string; progress: number };
   employer: string;
   paydays: [string, string];
   upcomingPayments?: { name: string; amount: string; when: string; logo: ImageKey }[];
@@ -51,15 +53,15 @@ export const personas: Record<Persona['id'], Persona> = {
     gender: 'Female',
     country: 'United States',
     totalBalance: '$193.67',
-    checking: '$857.17',
-    savings: '$2,290.82',
+    cardLabel: '**** 5467, Exp 02/29',
+    checking: '$193.67',
+    savings: '$0',
     goal: {
       title: 'Save up for a car',
-      amount: '$2,619.25',
-      original: 'Original Balance: $3,134.25',
-      progressLabel: '$515 paid off',
-      remainingLabel: '83.57% Remaining',
-      progress: 76 / 356,
+      amount: '$3,134.25',
+      progressLabel: '$0 Saved',
+      remainingLabel: '100% Remaining',
+      progress: 0,
     },
     employer: 'Fred’s Froyo',
     paydays: ['Next Payday is on October 15th, 2026', 'Next Payday is on October 22nd, 2026'],
@@ -81,6 +83,7 @@ export const personas: Record<Persona['id'], Persona> = {
     gender: 'Male',
     country: 'United States',
     totalBalance: '$3,163.99',
+    cardLabel: '**** 5467, Exp 02/29',
     checking: '$857.17',
     savings: '$2,290.82',
     goal: {

@@ -2,7 +2,7 @@ import React from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, designTop, radius, type } from '../../src/theme';
+import { colors, designTop, outlinedCard, radius, type } from '../../src/theme';
 import { images } from '../../src/images';
 import { adviceCards, adviceIntro } from '../../src/data/content';
 
@@ -36,10 +36,10 @@ export default function Advice() {
 }
 
 const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.white },
+  screen: { flex: 1, backgroundColor: colors.background },
   grid: { marginTop: 44, gap: 49, paddingHorizontal: 2 },
   row: { flexDirection: 'row', gap: 19 },
-  card: { flex: 1, height: 189, borderRadius: radius.xl, backgroundColor: colors.fill, overflow: 'hidden' },
+  card: { flex: 1, height: 189, borderRadius: radius.xl, ...outlinedCard, overflow: 'hidden' },
   image: { width: '100%', height: 92 },
   text: { paddingHorizontal: 12, paddingTop: 14 },
 });

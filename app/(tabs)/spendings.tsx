@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { LayoutAnimation, Platform, Pressable, ScrollView, StyleSheet, Text, UIManager, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, designTop, font, radius, type } from '../../src/theme';
+import { colors, designTop, font, outlinedCard, radius, type } from '../../src/theme';
 import { spendingCategories } from '../../src/data/content';
 import { Icon } from '../../src/components/Icon';
 import { TealHeader } from '../../src/components/TealHeader';
@@ -71,7 +71,7 @@ export default function Spendings() {
 }
 
 const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.white },
+  screen: { flex: 1, backgroundColor: colors.background },
   list: { marginTop: 44, gap: 24, alignSelf: 'center', width: '100%', maxWidth: 324 + 32, paddingHorizontal: 16 },
   category: {
     flexDirection: 'row',
@@ -79,7 +79,7 @@ const s = StyleSheet.create({
     gap: 10,
     padding: 16,
     borderRadius: radius.large,
-    backgroundColor: colors.fill,
+    ...outlinedCard,
   },
   item: {
     flexDirection: 'row',
@@ -87,7 +87,9 @@ const s = StyleSheet.create({
     gap: 10,
     paddingHorizontal: 16,
     paddingVertical: 16,
-    backgroundColor: colors.fill,
+    backgroundColor: colors.white,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.outline,
   },
   itemAmount: { ...font('regular'), color: colors.black, minWidth: 47, textAlign: 'right' },
 });

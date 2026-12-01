@@ -3,8 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, designTop, type } from '../src/theme';
-import { WelcomeIllustration } from '../src/components/Icon';
+import { colors, designTop, font, type } from '../src/theme';
 import { PrimaryButton } from '../src/components/ui';
 
 /** Figma "Lets Finance App" (2093:1243) */
@@ -24,7 +23,9 @@ export default function Welcome() {
           If so, this is the app for you! Press the continue button below to get started on making your account.
         </Text>
         <View style={s.art}>
-          <WelcomeIllustration />
+          <View style={s.circle}>
+            <Text style={s.dollar}>$</Text>
+          </View>
         </View>
       </ScrollView>
       <PrimaryButton
@@ -42,4 +43,7 @@ const s = StyleSheet.create({
   title: { maxWidth: 376 },
   body: { ...type.body16, color: colors.bodyGray, marginTop: 18, maxWidth: 398 },
   art: { alignItems: 'center', marginTop: 59 },
+  // 195 pt circle with a 96 pt bold "$" (Figma "Ellipse" 2093:1284 + 8001:988)
+  circle: { width: 195, height: 195, borderRadius: 97.5, backgroundColor: '#DAEDF1', alignItems: 'center', justifyContent: 'center' },
+  dollar: { ...font('bold'), fontSize: 96, lineHeight: 116, color: colors.text },
 });

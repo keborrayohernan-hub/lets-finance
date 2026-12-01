@@ -3,7 +3,7 @@ import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, designTop, radius, type } from '../../src/theme';
+import { colors, designTop, outlinedCard, radius, type } from '../../src/theme';
 import { images } from '../../src/images';
 import { useAppState } from '../../src/state';
 import { NeedsAttention, TransactionRow } from '../../src/components/ui';
@@ -22,23 +22,25 @@ export default function Home() {
     <View style={s.screen}>
       <StatusBar style="light" />
       <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
-        <TealHeader designHeight={293} />
+        <TealHeader designHeight={377} />
 
         {/* Greeting + balance (header area) */}
-        <View style={[s.greetingRow, { marginTop: designTop(104, insets.top) }]}>
+        <View style={[s.greetingRow, { marginTop: designTop(92, insets.top) }]}>
           <Text style={[type.title36, { color: colors.white }]}>Hi {persona.name}!</Text>
           <Pressable accessibilityLabel="Account" hitSlop={8} onPress={() => router.push('/account')} style={{ marginTop: 4 }}>
             <ProfileButtonGraphic />
           </Pressable>
         </View>
+        {/* Balance card (Figma "Frame 150": 390 × 187, Primary/50) */}
         <View style={s.balanceCard}>
           <View style={s.balanceTop}>
-            <Text style={type.header12}>Current Balance in total</Text>
-            <NeedsAttention />
+            <Text style={[type.header12, { color: colors.white }]}>Current Balance in total</Text>
+            <Image source={images.visa} style={s.visa} resizeMode="contain" accessibilityLabel="Visa" />
           </View>
+          <Text style={[type.title36, s.balanceAmount]}>{persona.totalBalance}</Text>
           <View style={s.balanceBottom}>
-            <Text style={type.title36}>{persona.totalBalance}</Text>
-            <Text style={[type.header12, { marginBottom: 4 }]}>US Dollar</Text>
+            <Text style={[type.header16, { color: colors.white, width: 56 }]}>USD</Text>
+            <Text style={[type.header16, { color: colors.white }]}>{persona.cardLabel}</Text>
           </View>
         </View>
 
@@ -53,8 +55,8 @@ export default function Home() {
             </>
           ) : (
             <>
-              <Accounts persona={persona} />
-              <Goal persona={persona} />
+              <Goal persona={persona} style={{ marginTop: 56 }} />
+              <Accounts persona={persona} style={{ marginTop: 16 }} />
               <Recent persona={persona} onSeeAll={() => router.push('/transactions')} />
               <PaydayRow persona={persona} onArticle={() => router.push('/article/beginner')} />
             </>
@@ -116,10 +118,10 @@ function Accounts({ persona, style }: { persona: Persona; style?: object }) {
   );
 }
 
-function Goal({ persona }: { persona: Persona }) {
+function Goal({ persona, style }: { persona: Persona; style?: object }) {
   const g = persona.goal;
   return (
-    <View style={{ marginTop: 29 }}>
+    <View style={[{ marginTop: 29 }, style]}>
       <SectionTitle>Current Goal</SectionTitle>
       <View style={s.goalCard}>
         <View style={s.goalHeader}>
@@ -127,9 +129,13 @@ function Goal({ persona }: { persona: Persona }) {
           <NeedsAttention />
         </View>
         <Text style={[type.title24, { marginTop: 1 }]}>{g.amount}</Text>
-        <Text style={[type.header12, { color: colors.muted, marginTop: 7 }]}>{g.original}</Text>
+        {g.original ? (
+          <Text style={[type.header12, { color: colors.muted, marginTop: 7 }]}>{g.original}</Text>
+        ) : (
+          <View style={{ height: 30 }} />
+        )}
         <View style={s.track}>
-          <View style={[s.trackFill, { width: `${g.progress * 100}%` }]} />
+          {g.progress > 0 && <View style={[s.trackFill, { width: `${g.progress * 100}%` }]} />}
         </View>
         <View style={s.goalFooter}>
           <Text style={type.body12}>{g.progressLabel}</Text>
@@ -211,19 +217,19 @@ const s = StyleSheet.create({
     paddingRight: 35,
   },
   balanceCard: {
-    marginTop: 11,
+    marginTop: 23,
     marginHorizontal: 20,
-    height: 118,
+    height: 187,
     borderRadius: radius.xl,
-    backgroundColor: colors.white,
-    paddingLeft: 12,
-    paddingRight: 14,
-    paddingTop: 16,
-    paddingBottom: 11,
-    justifyContent: 'space-between',
+    backgroundColor: colors.brand50,
+    paddingLeft: 13,
+    paddingRight: 21,
+    paddingTop: 26,
   },
-  balanceTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  balanceBottom: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginLeft: -3 },
+  balanceTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
+  visa: { width: 59, height: 18, marginTop: 11 },
+  balanceAmount: { color: colors.white, marginTop: -6 },
+  balanceBottom: { flexDirection: 'row', position: 'absolute', left: 13, bottom: 25 },
   body: { paddingHorizontal: 20 },
   sectionTitle: {
     flexDirection: 'row',
@@ -238,7 +244,7 @@ const s = StyleSheet.create({
     width: 148,
     height: 166,
     borderRadius: radius.xl,
-    backgroundColor: colors.fill,
+    ...outlinedCard,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
@@ -249,7 +255,7 @@ const s = StyleSheet.create({
   accountCard: {
     flex: 1,
     borderRadius: radius.xl,
-    backgroundColor: colors.fill,
+    ...outlinedCard,
     paddingVertical: 23,
     paddingHorizontal: 8,
     gap: 15,
@@ -258,19 +264,19 @@ const s = StyleSheet.create({
   goalCard: {
     height: 190,
     borderRadius: radius.xl,
-    backgroundColor: colors.fill,
+    ...outlinedCard,
     paddingHorizontal: 9,
     paddingTop: 21,
   },
   goalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingRight: 6 },
-  track: { marginTop: 17, height: 19, borderRadius: 8, backgroundColor: colors.secondary, marginRight: 15, overflow: 'hidden' },
-  trackFill: { height: 19, borderRadius: 8, backgroundColor: colors.success },
+  track: { marginTop: 17, height: 19, borderRadius: 8, borderWidth: 1, borderColor: colors.outline, marginRight: 15, overflow: 'hidden' },
+  trackFill: { height: 19, margin: -1, borderRadius: 8, backgroundColor: colors.success },
   goalFooter: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 9, paddingLeft: 5, paddingRight: 33 },
   miniTitle: { marginBottom: 8, paddingLeft: 6 },
   panel: {
     height: 155,
     borderRadius: radius.xl,
-    backgroundColor: colors.fill,
+    ...outlinedCard,
     paddingVertical: 23,
     paddingHorizontal: 8,
   },

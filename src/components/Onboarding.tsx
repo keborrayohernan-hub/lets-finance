@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import { colors, radius, type } from '../theme';
+import { colors, outlinedCard, radius, type } from '../theme';
 
 /** Three 4 pt progress segments at the top of each onboarding question. */
 export function StepBar({ step }: { step: 1 | 2 | 3 }) {
@@ -13,7 +13,7 @@ export function StepBar({ step }: { step: 1 | 2 | 3 }) {
   );
 }
 
-/** Grey option tile (age buttons are 158 × 51, goal buttons 185 × 79). Selected = brand teal. */
+/** White outlined option tile (age buttons are 158 × 51, goal buttons 185 × 79). Selected = brand teal. */
 export function OptionTile({
   label,
   selected,
@@ -49,7 +49,8 @@ const s = StyleSheet.create({
     maxWidth: 158,
     height: 51,
     borderRadius: radius.xl,
-    backgroundColor: colors.fill,
+    ...outlinedCard,
+    borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -57,11 +58,12 @@ const s = StyleSheet.create({
     flex: 1,
     height: 79,
     borderRadius: radius.xl,
-    backgroundColor: colors.fill,
+    ...outlinedCard,
+    borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 23,
   },
-  selected: { backgroundColor: colors.brand },
+  selected: { backgroundColor: colors.brand, borderColor: colors.brand },
   label: { textAlign: 'center' },
 });

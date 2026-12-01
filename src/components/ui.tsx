@@ -1,7 +1,7 @@
 import React from 'react';
 import { Image, Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { useRouter } from 'expo-router';
-import { colors, font, radius, type } from '../theme';
+import { colors, font, outlinedCard, radius, type } from '../theme';
 import { images } from '../images';
 import { formatAmount, Transaction } from '../data/personas';
 import { Icon } from './Icon';
@@ -67,7 +67,7 @@ export function BackTitle({ title, style }: { title: string; style?: StyleProp<V
   );
 }
 
-/** Rounded grey transaction row – 389 wide, padding 15, 46 pt logo. */
+/** Rounded white outlined transaction row – 389 wide, padding 15, 46 pt logo. */
 export function TransactionRow({ tx, style }: { tx: Transaction; style?: StyleProp<ViewStyle> }) {
   const positive = tx.amount > 0;
   return (
@@ -148,7 +148,7 @@ const s = StyleSheet.create({
     gap: 16,
     padding: 15,
     borderRadius: radius.xl,
-    backgroundColor: colors.fill,
+    ...outlinedCard,
   },
   logoWrap: { width: 46, height: 46, borderRadius: 23, overflow: 'hidden', backgroundColor: colors.white },
   logo: { width: 46, height: 46 },

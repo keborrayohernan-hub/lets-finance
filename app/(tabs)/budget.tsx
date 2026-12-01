@@ -3,11 +3,15 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, designTop, radius, type } from '../../src/theme';
+import { colors, designTop, outlinedCard, radius, type } from '../../src/theme';
 import { budgetGroups, paycheck } from '../../src/data/content';
 
 const money = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+/** Needs / Savings / Wants colors for the split bar. */
 const SEGMENT_COLORS = [colors.brand, colors.brand60, colors.brand30];
+/** Heading and line-bar colors for each group (Figma: Needs Primary/60 + 74, Savings Primary/50, Wants Primary/30). */
+const GROUP_TITLE_COLORS = [colors.brand60, colors.brand50, colors.brand30];
+const GROUP_BAR_COLORS = [colors.brand, colors.brand50, colors.brand30];
 
 /** Figma "Budget" (4003:2443) */
 export default function Budget() {
@@ -52,7 +56,7 @@ export default function Budget() {
 
           {budgetGroups.map((g, gi) => (
             <View key={g.title} style={{ marginTop: gi === 0 ? 32 : 27 }}>
-              <Text style={type.header18}>
+              <Text style={[type.header18, { color: GROUP_TITLE_COLORS[gi] }]}>
                 {g.title} – {money(totals[gi])}
               </Text>
               {g.lines.map((l) => {
@@ -60,11 +64,11 @@ export default function Budget() {
                 return (
                   <View key={l.label} style={s.line}>
                     <View style={s.lineTop}>
-                      <Text style={[type.header14, { color: colors.black }]}>{l.label}</Text>
-                      <Text style={[type.body14, { color: colors.black }]}>{money(l.amount)}</Text>
+                      <Text style={type.header12}>{l.label}</Text>
+                      <Text style={type.header12}>{money(l.amount)}</Text>
                     </View>
                     <View style={s.lineTrack}>
-                      <View style={[s.lineFill, { width: `${share * 100}%` }]} />
+                      <View style={[s.lineFill, { width: `${share * 100}%`, backgroundColor: GROUP_BAR_COLORS[gi] }]} />
                     </View>
                     <Text style={[type.body12, { color: colors.muted, marginTop: 6 }]}>
                       {(share * 100).toFixed(1)}% of {g.title.toLowerCase()}
@@ -98,14 +102,14 @@ const s = StyleSheet.create({
     marginTop: 16,
     height: 170,
     borderRadius: radius.xl,
-    backgroundColor: colors.fill,
-    paddingTop: 25,
+    ...outlinedCard,
+    paddingTop: 24,
     paddingHorizontal: 13,
   },
   splitLabels: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 14, marginHorizontal: 1 },
   splitBar: { flexDirection: 'row', height: 14, borderRadius: 8, overflow: 'hidden', marginTop: 6, marginHorizontal: -4 },
   line: { marginTop: 15 },
   lineTop: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 5 },
-  lineTrack: { height: 14, borderRadius: 7, backgroundColor: colors.fill, marginTop: 6, overflow: 'hidden' },
-  lineFill: { height: 14, borderRadius: 7, backgroundColor: colors.brand },
+  lineTrack: { height: 14, borderRadius: 8, ...outlinedCard, marginTop: 6, overflow: 'hidden' },
+  lineFill: { height: 14, margin: -1, borderRadius: 8 },
 });

@@ -3,7 +3,7 @@ import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, designTop, font, radius, type } from '../../src/theme';
+import { colors, designTop, font, outlinedCard, radius, type } from '../../src/theme';
 import { images } from '../../src/images';
 import { ArticleCard, articleSections, featuredArticle, glossary } from '../../src/data/content';
 
@@ -86,7 +86,7 @@ function Terms() {
       <Text style={[type.title24, { marginTop: 27, paddingHorizontal: 20 }]}>Financial Terms!</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
         {glossary.map((r, i) => (
-          <Pressable key={r.range} onPress={() => setRange(i)} style={[s.chip, i === range && { backgroundColor: colors.brand }]}>
+          <Pressable key={r.range} onPress={() => setRange(i)} style={[s.chip, i === range && { backgroundColor: colors.brand, borderColor: colors.brand }]}>
             <Text style={[s.chipLabel, i === range && { color: colors.white }]}>{r.range.replace('-', '–')}</Text>
           </Pressable>
         ))}
@@ -109,7 +109,7 @@ function Terms() {
 }
 
 const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.white },
+  screen: { flex: 1, backgroundColor: colors.background },
   subtitle: { color: colors.muted, marginTop: 3, maxWidth: 338, minHeight: 36 },
   segment: {
     marginTop: 25,
@@ -130,18 +130,19 @@ const s = StyleSheet.create({
     height: 221,
     marginTop: 11,
     borderRadius: radius.xl,
-    backgroundColor: colors.fill,
+    ...outlinedCard,
+    borderWidth: 2,
     overflow: 'hidden',
     paddingHorizontal: 12,
   },
   featuredImage: { width: 314, height: 128, marginHorizontal: -12 },
   cardRow: { flexDirection: 'row', gap: 20 },
-  card: { flex: 1, height: 190, borderRadius: radius.xl, backgroundColor: colors.fill, overflow: 'hidden' },
+  card: { flex: 1, height: 190, borderRadius: radius.xl, ...outlinedCard, overflow: 'hidden' },
   cardImage: { width: '100%', height: 91 },
   cardTitle: { paddingHorizontal: 6, marginTop: 9 },
   cardAuthor: { color: colors.text, paddingHorizontal: 6, position: 'absolute', bottom: 22, left: 0, right: 0 },
   chips: { gap: 17, paddingHorizontal: 20, paddingTop: 29, paddingBottom: 4 },
-  chip: { width: 98, height: 37, borderRadius: radius.circular, backgroundColor: colors.fill, alignItems: 'center', justifyContent: 'center' },
+  chip: { width: 98, height: 37, borderRadius: radius.circular, ...outlinedCard, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   chipLabel: { ...font('semibold'), fontSize: 14, color: colors.text },
   definition: { marginTop: 11, maxWidth: 360, lineHeight: 17 },
 });

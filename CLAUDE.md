@@ -1,12 +1,17 @@
 # Let's Finance — project notes for Claude Code
 
-Expo (React Native) app built from the Figma file "Adding AI" (page "Redo of Screens",
-file key jOyFFWL8e1e1Tbj9wYJZPB). A budgeting and money-education app for teens and young adults.
+Expo (React Native) app built from the Figma file "FINAL SCREENS (WITH FRAMES)" (page "Redo of Screens",
+file key n2JmSgwrHNPtSiII4X3ABg). It replaced an earlier copy, "Adding AI" (jOyFFWL8e1e1Tbj9wYJZPB); the frame
+ids are the same in both files. A budgeting and money-education app for teens and young adults.
 The owner (Kelly) is a designer and new to the terminal: explain steps plainly and run commands for her.
 
 ## Stack
 - Expo SDK 54, expo-router 6 (file-based routes in `app/`), TypeScript, react-native-svg.
 - No UI library: styles use the design tokens in `src/theme.ts` (colors, radii, Figma text styles).
+- Final-screens style: background `#FAFAFC`; cards, rows and tiles are white with a 1 pt `#D1D5DB` outline
+  (`outlinedCard` in `src/theme.ts`); the balance card is `#46A7B9` with a VISA logo; Budget colors each group
+  (Needs `#A0D2DB`/`#6BB9C7`, Savings `#46A7B9`, Wants `#2A646F`). Grey fill stays on secondary buttons,
+  the Articles/Financial Terms switch and the Weekly Tips row.
 - `designTop(y, insets.top)` converts a y position from the 430×932 Figma frames (59 pt status bar)
   into a real-device offset. Keep spacing matched to the Figma values.
 - Font: Aileron. Not bundled yet. `src/fonts.ts` explains how to add the .otf files; until then the

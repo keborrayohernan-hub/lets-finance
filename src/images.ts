@@ -12,6 +12,7 @@ export const images = {
   logo_spotify: require('../assets/images/logo_spotify.png'),
   logo_planetfitness: require('../assets/images/logo_planetfitness.png'),
   logo_apple: require('../assets/images/logo_apple.png'),
+  visa: require('../assets/images/visa.png'),
   credit_gauge: require('../assets/images/credit_gauge.png'),
   dash_article: require('../assets/images/dash_article.jpg'),
   advice_walk: require('../assets/images/advice_walk.jpg'),
