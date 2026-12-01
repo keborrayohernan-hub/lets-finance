@@ -5,23 +5,39 @@ An Expo (React Native) build of every screen on the **Redo of Screens** page of 
 ## Run it
 
 ```bash
-cd lets-finance
 npm install
-npx expo install --fix    # lines up package versions with your Expo SDK
 npx expo start            # scan the QR code with Expo Go, or press i / a for a simulator
 ```
 
+On a Mac you can also double-click `Start Lets Finance.command`. It installs the packages, then starts Expo with a tunnel so a phone on any Wi-Fi can connect.
+
+To build the web version locally: `npm run build` (output in `dist/`).
+
 The project targets Expo SDK 54. If Expo Go reports that the project uses an unsupported SDK, run `npx expo install expo@latest --fix` and start again.
+
+## Deploy to Vercel
+
+The repo is ready for Vercel as is. `vercel.json` tells Vercel to run `npm ci` and `npx expo export --platform web`, publish the `dist/` folder, and send every page address to `index.html` (the app is a single-page web app). Import the GitHub repo in Vercel with the default settings; no environment variables are needed. Each push to the main branch redeploys the site.
+
+## Phone preview on a computer
+
+After a web build, open `/phone.html` (for example http://localhost:4321/phone.html). It shows the app inside an iPhone-style frame at the Figma size (430 × 932), with the 59 pt status bar and 34 pt home indicator. The page is `public/phone.html`; when the app runs inside it, `app/_layout.tsx` uses those safe areas.
 
 ## Font
 
-The design uses **Aileron**. It's free (SIL Open Font License) but isn't included here. To switch it on, add the four `.otf` files to `assets/fonts/` and uncomment the lines in `src/fonts.ts`. Until then, the app uses the system font at the same sizes and weights.
+The app uses **Aileron**, the typeface from the Figma file (free, CC0). The four weights (Light, Regular, SemiBold, Bold) are in `assets/fonts/` as .ttf files, converted from Fontsource's `@fontsource/aileron@5.3.0` (latin characters). They're loaded in `src/fonts.ts`.
 
 ## How the app flows
 
 Welcome → How old are you? → Connect your bank → Create account → Home.
 
-The app shows **Ethan's dashboard** (the bottom row in Figma), with Upcoming Payments and Credit Score. Sofia's version is still in the code: to switch to it, set `ACTIVE_PERSONA` to `'sofia'` in `src/state.tsx`.
+Each onboarding step must be finished before Continue works: an age, at least one goal and any goal follow-up answers; at least one connected bank; and a name plus a valid email. Until then the button looks faded, and tapping it shows what's missing.
+
+The name typed on "You're Almost There!" picks the demo user: a name starting with **Sofia** shows Sofia's screens (the teen top row in Figma); **Ethan**, or any other name, shows Ethan's (Upcoming Payments and Credit Score). This is `personaForName` in `src/state.tsx`.
+
+On "How Old Are You?", picking **Saving up for a major purchase** asks what the user is saving for and how much they need; picking **Pay back my debt** asks how much they need to pay back. The answers are kept in app state (`purchaseItem`, `purchaseAmount`, `debtAmount` in `src/state.tsx`).
+
+On "Connect To Your Bank", both buttons open a searchable list of real US banks (`src/data/banks.ts`). Picking one shows it as connected with the bank's logo (icons in `assets/images/banks`, from each bank's website or its official App Store app). Nothing signs in or connects.
 
 | Figma frame | File |
 |---|---|

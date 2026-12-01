@@ -190,7 +190,7 @@ function PaydayRow({ persona, onArticle }: { persona: Persona; onArticle?: () =>
                   <Text style={[type.header12, { color: colors.black }]}>{persona.creditScore.label}</Text>
                 </View>
               </View>
-              <NeedsAttention />
+              <NeedsAttention style={{ alignSelf: 'center' }} />
             </View>
           </>
         ) : (

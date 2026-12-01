@@ -21,19 +21,25 @@ function Quiz({ id }: { id: string }) {
   const insets = useSafeAreaInsets();
   const questions = quizzes[Number(id) || 0] ?? quizzes[0];
   const [picked, setPicked] = useState<Record<number, number[]>>({});
+  /** "Select all that apply" questions the person has checked with the Check answer button. */
+  const [checked, setChecked] = useState<Record<number, boolean>>({});
 
   const answered = (qi: number) => {
     const q = questions[qi];
     const p = picked[qi] ?? [];
-    return q.answer.length > 1 ? q.answer.every((a) => p.includes(a)) || p.some((x) => !q.answer.includes(x)) : p.length > 0;
+    return q.answer.length > 1
+      ? !!checked[qi] || q.answer.every((a) => p.includes(a)) || p.some((x) => !q.answer.includes(x))
+      : p.length > 0;
   };
+  // A question counts as correct only once it's answered and every pick is right.
   const score = useMemo(
     () =>
       questions.reduce((n, q, qi) => {
         const p = picked[qi] ?? [];
-        return n + (p.length === q.answer.length && q.answer.every((a) => p.includes(a)) ? 1 : 0);
+        return n + (answered(qi) && p.length === q.answer.length && q.answer.every((a) => p.includes(a)) ? 1 : 0);
       }, 0),
-    [picked, questions],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [picked, checked, questions],
   );
   const done = questions.every((_, qi) => answered(qi));
 
@@ -77,7 +83,18 @@ function Quiz({ id }: { id: string }) {
                 })}
               </View>
               {q.answer.length > 1 && !reveal && (
-                <Text style={[type.body12, { color: colors.muted, marginTop: 8 }]}>Select all that apply.</Text>
+                <View style={s.checkRow}>
+                  <Text style={[type.body12, { color: colors.muted }]}>Select all that apply.</Text>
+                  {p.length > 0 && (
+                    <Pressable
+                      accessibilityRole="button"
+                      onPress={() => setChecked((c) => ({ ...c, [qi]: true }))}
+                      style={({ pressed }) => [s.checkBtn, pressed && { opacity: 0.8 }]}
+                    >
+                      <Text style={[type.header14, { color: colors.white }]}>Check answer</Text>
+                    </Pressable>
+                  )}
+                </View>
               )}
             </View>
           );
@@ -85,8 +102,11 @@ function Quiz({ id }: { id: string }) {
 
         {done && (
           <View style={s.result}>
-            <Text style={type.header18}>
+            <Text style={type.title24}>
               You got {score} out of {questions.length} right!
+            </Text>
+            <Text style={[type.body14, { color: colors.muted, marginTop: 6 }]}>
+              {score === questions.length ? 'Perfect score, nice work!' : 'Review the article and try again anytime.'}
             </Text>
             <PrimaryButton label="Back to Learn" onPress={() => router.navigate('/learn')} style={{ marginTop: 16 }} />
           </View>
@@ -109,4 +129,6 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   result: { marginTop: 40, alignItems: 'center' },
+  checkRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 12, paddingLeft: 11 },
+  checkBtn: { backgroundColor: colors.brand, borderRadius: radius.button, paddingHorizontal: 16, paddingVertical: 9 },
 });

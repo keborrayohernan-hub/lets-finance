@@ -1,6 +1,20 @@
+# Installed packages and build output (recreated by npm install / the build)
 node_modules/
 .expo/
 dist/
 web-build/
+*.tsbuildinfo
+
+# Local settings and secrets
+.env
+.env*.local
+.vercel/
+.claude/settings.local.json
+
+# Logs and system files
 *.log
+npm-debug.*
 .DS_Store
+
+# Local preview settings for Claude
+.claude/launch.json

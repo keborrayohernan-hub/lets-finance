@@ -14,8 +14,8 @@ The owner (Kelly) is a designer and new to the terminal: explain steps plainly a
   the Articles/Financial Terms switch and the Weekly Tips row.
 - `designTop(y, insets.top)` converts a y position from the 430×932 Figma frames (59 pt status bar)
   into a real-device offset. Keep spacing matched to the Figma values.
-- Font: Aileron. Not bundled yet. `src/fonts.ts` explains how to add the .otf files; until then the
-  system font is used at the same sizes and weights.
+- Font: Aileron, bundled as assets/fonts/Aileron-{Light,Regular,SemiBold,Bold}.ttf (converted from
+  @fontsource/aileron@5.3.0 WOFF, latin subset) and loaded in `src/fonts.ts`.
 
 ## Structure
 - `app/index.tsx`: welcome. `app/onboarding/{age,bank,account}.tsx`: Questions 1–3
@@ -26,7 +26,18 @@ The owner (Kelly) is a designer and new to the terminal: explain steps plainly a
 - Data: `src/data/personas.ts` (Sofia and Ethan), `src/data/content.ts` (budget, spendings,
   advice, article cards), plus `articles.json`, `glossary.json` and `quizzes.json`, which were
   generated from the Figma text.
-- `ACTIVE_PERSONA` in `src/state.tsx` is set to `'ethan'`: the app always shows Ethan's dashboard.
+- The persona follows the Full Name typed in onboarding (`personaForName` in `src/state.tsx`): "Sofia" → Sofia,
+  "Ethan" or anything else → Ethan. The bank step has a demo picker of real US banks (`src/data/banks.ts`,
+  logos in assets/images/banks: 13 from Google's favicon service, and Citizens, Discover, Navy Federal, Truist,
+  U.S. Bank from their official App Store app icons (the favicons were blurry); no real connection or login). Kelly asked for no
+  "Demo only" or "not affiliated with any bank" note.
+- Question 1 asks follow-ups when "Saving up for a major purchase" (what + how much) or "Pay back my debt"
+  (how much) is picked; stored as purchaseItem / purchaseAmount / debtAmount in state, not used elsewhere yet.
+- Kelly asked not to show any "Sofia's/Ethan's screens will open" hint on the name field.
+- Transitions: root Stack slides from the right (300 ms), (tabs) fades in; tabs cross-fade (`animation: 'fade'`).
+  On web, `src/components/ScreenTransition.tsx` (Stack `screenLayout`) fades and nudges pages in, since the
+  native slide doesn't run in browsers.
+- `public/phone.html` shows the web build in an iPhone frame (iframe); `app/_layout.tsx` gives it 59/34 pt insets.
 - Icons are Figma vector paths in `src/components/Icon.tsx`; images are in `assets/images`
   (exported from Figma).
 
@@ -35,23 +46,20 @@ Budget "Wants" is 20% (not 30%); quiz answer keys were corrected; six glossary d
 been pasted from other terms were rewritten; article titles/authors were matched to their cards;
 typos were fixed.
 
-## Current status / open issue
-- Kelly is trying to open the app in Expo Go on her iPhone. `npm install` succeeded.
-- Over Wi-Fi (school network), Expo Go showed "taking longer than it should", so use the tunnel.
-  `Start Lets Finance.command` (double-click) installs `@expo/ngrok` locally and runs
-  `npx expo start --tunnel --clear`. A global ngrok install failed with a permissions error (code 243).
-- Unconfirmed: which SDK her App Store copy of Expo Go supports. If Expo Go reports that the
-  project is incompatible, upgrade to that SDK with `npx expo install expo@^<SDK>.0.0 --fix`, then
-  check the app still runs (expo-router and react-navigation APIs may change between SDKs).
-- On GitHub (public): https://github.com/keborrayohernan-hub/lets-finance, uploaded 2026-11-17 as
-  one commit through the GitHub API using a standalone gh CLI at
-  `~/tools/gh_2.104.0_macOS_arm64/bin/gh` (signed in). This local folder is NOT a git repo yet:
-  git wasn't installed (Apple's Command Line Tools install was still pending). To sync later,
-  install git, then clone the repo or connect this folder to it.
-- Deployed to Vercel (project kelly-7eaf/lets-finance) from the GitHub repo. `vercel.json` builds
-  the web version with `npx expo export --platform web` into `dist/` and rewrites every path to
-  `/index.html` (web output is "single", a single-page app). Vercel Authentication (deployment
-  protection) is on, so only signed-in Vercel team members can view it unless it's turned off.
+## Current status
+- This folder (~/Desktop/Final Let's Finance App) is the final copy of the project, copied on 2026-12-01
+  from ~/Downloads/lets-finance (without node_modules, .expo, dist, .claude). Kelly wants it uploaded to
+  GitHub and deployed to Vercel.
+- Expo Go on Kelly's iPhone works through the tunnel: `Start Lets Finance.command` (double-click) installs
+  `@expo/ngrok` if needed and runs `npx expo start --tunnel --clear`. School Wi-Fi blocks the LAN mode.
+- GitHub (public): https://github.com/keborrayohernan-hub/lets-finance. Updates so far went through the
+  GitHub API with a standalone gh CLI at `~/tools/gh_2.104.0_macOS_arm64/bin/gh` (signed in), because git
+  isn't installed (Apple's Command Line Tools). This folder is NOT a git repo. The repo is behind this
+  folder: it has the 2026-11-30 "Match the FINAL SCREENS Figma file" commit but none of the later changes.
+- Vercel project kelly-7eaf/lets-finance deploys from that repo on every push to main. `vercel.json` runs
+  `npm ci` and `npx expo export --platform web` into `dist/` and rewrites every path to `/index.html`
+  (single-page app). Vercel Authentication (deployment protection) is on, so only signed-in team members
+  can view it unless Kelly turns it off.
 
 ## Ideas discussed for adding AI (not built yet)
 A budget explainer and chat on Budget; Advice cards driven by real spending; "Needs Attention" with

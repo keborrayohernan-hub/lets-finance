@@ -11,16 +11,24 @@ export function PrimaryButton({
   label,
   onPress,
   dark = false,
+  inactive = false,
   style,
 }: {
   label: string;
   onPress: () => void;
   /** Question 2 uses dark text on the teal button; the rest use white. */
   dark?: boolean;
+  /** Faded look while the form isn't complete. Still tappable, so the screen can explain what's missing. */
+  inactive?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [s.primary, pressed && s.pressed, style]}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: inactive }}
+      onPress={onPress}
+      style={({ pressed }) => [s.primary, inactive && s.inactive, pressed && !inactive && s.pressed, style]}
+    >
       <Text style={[s.primaryLabel, dark && { color: colors.text }]}>{label}</Text>
     </Pressable>
   );
@@ -114,6 +122,7 @@ export function Row({ children, style }: { children: React.ReactNode; style?: St
 
 const s = StyleSheet.create({
   pressed: { opacity: 0.8 },
+  inactive: { opacity: 0.45 },
   primary: {
     width: 270,
     height: 40,

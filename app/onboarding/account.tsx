@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -8,12 +8,23 @@ import { PrimaryButton, Toggle } from '../../src/components/ui';
 import { StepBar } from '../../src/components/Onboarding';
 import { useAppState } from '../../src/state';
 
+/** Simple email check: something@something.something */
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 /** Figma "Question 3" (4:141) */
 export default function AccountQuestion() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { edit } = useLocalSearchParams<{ edit?: string }>();
   const { fullName, setFullName, email, setEmail, weeklyTips, setWeeklyTips } = useAppState();
+  // Errors show once the person leaves a field or taps the button.
+  const [touched, setTouched] = useState({ name: false, email: false });
+  const nameError = fullName.trim() === '' ? 'Please enter your name' : null;
+  const emailError =
+    email.trim() === '' ? 'Please enter your email' : !EMAIL.test(email.trim()) ? 'Please enter a valid email, like name@example.com' : null;
+  const complete = !nameError && !emailError;
+  const showName = touched.name && nameError;
+  const showEmail = touched.email && emailError;
 
   return (
     <KeyboardAvoidingView style={s.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -31,21 +42,25 @@ export default function AccountQuestion() {
         <TextInput
           value={fullName}
           onChangeText={setFullName}
-          style={s.input}
+          onBlur={() => setTouched((t) => ({ ...t, name: true }))}
+          style={[s.input, showName && s.inputError]}
           autoComplete="name"
           textContentType="name"
           returnKeyType="next"
         />
+        {showName ? <Text style={s.error}>{nameError}</Text> : null}
         <Text style={[s.label, { marginTop: 17 }]}>Email</Text>
         <TextInput
           value={email}
           onChangeText={setEmail}
-          style={s.input}
+          onBlur={() => setTouched((t) => ({ ...t, email: true }))}
+          style={[s.input, showEmail && s.inputError]}
           autoCapitalize="none"
           autoComplete="email"
           keyboardType="email-address"
           textContentType="emailAddress"
         />
+        {showEmail ? <Text style={s.error}>{emailError}</Text> : null}
 
         <View style={s.tips}>
           <Text style={s.tipsText}>
@@ -57,7 +72,10 @@ export default function AccountQuestion() {
       </ScrollView>
       <PrimaryButton
         label={edit ? 'Save' : 'Create Account'}
+        inactive={!complete}
         onPress={() => {
+          if (!complete) return setTouched({ name: true, email: true });
+          setEmail(email.trim());
           if (edit) return router.back();
           if (router.canDismiss()) router.dismissAll();
           router.replace('/home');
@@ -83,6 +101,8 @@ const s = StyleSheet.create({
     borderRadius: radius.xl,
     paddingHorizontal: 16,
   },
+  inputError: { borderColor: colors.danger },
+  error: { ...type.body12, color: colors.danger, marginLeft: 19, marginTop: 5 },
   tips: {
     marginTop: 25,
     marginHorizontal: 17,

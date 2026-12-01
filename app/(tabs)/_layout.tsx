@@ -4,7 +4,7 @@ import { NavBar } from '../../src/components/NavBar';
 
 export default function TabsLayout() {
   return (
-    <Tabs tabBar={(props) => <NavBar {...props} />} screenOptions={{ headerShown: false }}>
+    <Tabs tabBar={(props) => <NavBar {...props} />} screenOptions={{ headerShown: false, animation: 'fade' }}>
       <Tabs.Screen name="home" />
       <Tabs.Screen name="learn" />
       <Tabs.Screen name="budget" />

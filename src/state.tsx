@@ -8,10 +8,21 @@ export type NotificationKey = (typeof notificationKeys)[number];
 
 type AppState = {
   persona: Persona;
+  /** Banks picked on "Connect To Your Bank" (demo only, nothing is really connected). */
+  linkedBanks: string[];
+  linkBank: (name: string) => void;
+  unlinkBank: (name: string) => void;
   age: AgeGroup | null;
   setAge: (a: AgeGroup) => void;
   goals: string[];
   toggleGoal: (g: string) => void;
+  /** Follow-up answers for "Saving up for a major purchase" and "Pay back my debt" (dollar amounts as typed, digits only). */
+  purchaseItem: string;
+  setPurchaseItem: (s: string) => void;
+  purchaseAmount: string;
+  setPurchaseAmount: (s: string) => void;
+  debtAmount: string;
+  setDebtAmount: (s: string) => void;
   fullName: string;
   setFullName: (s: string) => void;
   email: string;
@@ -24,31 +35,52 @@ type AppState = {
 
 const Ctx = createContext<AppState | null>(null);
 
+/** Which demo user the app shows when the typed name isn't Sofia or Ethan. */
+export const DEFAULT_PERSONA: Persona['id'] = 'ethan';
+
 /**
- * Which demo user the app shows (dashboard, transactions, account).
- * Set to 'sofia' to use the teen dashboard from the top row of the Figma file instead.
+ * Picks the demo user from the name typed on "You're Almost There!":
+ * a name starting with "Sofia" shows Sofia's screens, "Ethan" shows Ethan's (any capitalization).
  */
-export const ACTIVE_PERSONA: Persona['id'] = 'ethan';
+export function personaForName(fullName: string): Persona['id'] {
+  const first = fullName.trim().split(/\s+/)[0]?.toLowerCase() ?? '';
+  if (first === 'sofia' || first === 'sophia') return 'sofia';
+  if (first === 'ethan') return 'ethan';
+  return DEFAULT_PERSONA;
+}
 
 /** App-wide state: onboarding answers, profile fields and notification toggles. */
 export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [age, setAge] = useState<AgeGroup | null>(null);
   const [goals, setGoals] = useState<string[]>([]);
+  const [purchaseItem, setPurchaseItem] = useState('');
+  const [purchaseAmount, setPurchaseAmount] = useState('');
+  const [debtAmount, setDebtAmount] = useState('');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [weeklyTips, setWeeklyTips] = useState(true);
+  const [linkedBanks, setLinkedBanks] = useState<string[]>([]);
   const [notifications, setNotifications] = useState<Record<NotificationKey, boolean>>(
     Object.fromEntries(notificationKeys.map((k) => [k, true])) as Record<NotificationKey, boolean>,
   );
 
   const value = useMemo<AppState>(() => {
-    const persona = personas[ACTIVE_PERSONA];
+    const persona = personas[personaForName(fullName)];
     return {
       persona,
+      linkedBanks,
+      linkBank: (name) => setLinkedBanks((cur) => (cur.includes(name) ? cur : [...cur, name])),
+      unlinkBank: (name) => setLinkedBanks((cur) => cur.filter((b) => b !== name)),
       age,
       setAge,
       goals,
       toggleGoal: (g) => setGoals((cur) => (cur.includes(g) ? cur.filter((x) => x !== g) : [...cur, g])),
+      purchaseItem,
+      setPurchaseItem,
+      purchaseAmount,
+      setPurchaseAmount,
+      debtAmount,
+      setDebtAmount,
       fullName,
       setFullName,
       email,
@@ -58,7 +90,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       notifications,
       toggleNotification: (k) => setNotifications((cur) => ({ ...cur, [k]: !cur[k] })),
     };
-  }, [age, goals, fullName, email, weeklyTips, notifications]);
+  }, [age, goals, purchaseItem, purchaseAmount, debtAmount, fullName, email, weeklyTips, notifications, linkedBanks]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
