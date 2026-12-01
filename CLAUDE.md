@@ -52,14 +52,15 @@ typos were fixed.
   GitHub and deployed to Vercel.
 - Expo Go on Kelly's iPhone works through the tunnel: `Start Lets Finance.command` (double-click) installs
   `@expo/ngrok` if needed and runs `npx expo start --tunnel --clear`. School Wi-Fi blocks the LAN mode.
-- GitHub (public): https://github.com/keborrayohernan-hub/lets-finance. Updates so far went through the
-  GitHub API with a standalone gh CLI at `~/tools/gh_2.104.0_macOS_arm64/bin/gh` (signed in), because git
-  isn't installed (Apple's Command Line Tools). This folder is NOT a git repo. The repo is behind this
-  folder: it has the 2026-11-30 "Match the FINAL SCREENS Figma file" commit but none of the later changes.
+- GitHub (public): https://github.com/keborrayohernan-hub/lets-finance. Since 2026-12-01 this folder is a git
+  repo linked to it (origin/main), and Kelly commits and pushes with GitHub Desktop (signed in as
+  keborrayohernan-hub). Command-line git isn't installed; GitHub Desktop's bundled git is at
+  /Applications/GitHub Desktop.app/Contents/Resources/app/git/bin/git (set GIT_EXEC_PATH to its
+  libexec/git-core for fetch/push).
 - Vercel project kelly-7eaf/lets-finance deploys from that repo on every push to main. `vercel.json` runs
   `npm ci` and `npx expo export --platform web` into `dist/` and rewrites every path to `/index.html`
-  (single-page app). Vercel Authentication (deployment protection) is on, so only signed-in team members
-  can view it unless Kelly turns it off.
+  (single-page app). Live site: https://lets-finance-virid.vercel.app (phone frame at /phone.html). It opens
+  without signing in; Vercel Authentication only protects preview deployments.
 
 ## Ideas discussed for adding AI (not built yet)
 A budget explainer and chat on Budget; Advice cards driven by real spending; "Needs Attention" with
