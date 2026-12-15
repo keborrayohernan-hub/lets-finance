@@ -70,8 +70,8 @@ function Quiz({ id }: { id: string }) {
                 {q.options.map((o, oi) => {
                   const chosen = p.includes(oi);
                   const correct = q.answer.includes(oi);
-                  const bg = chosen ? (correct ? colors.success : colors.attention) : reveal && correct ? colors.successSoft : colors.fill;
-                  const fg = bg === colors.fill ? colors.text : colors.white;
+                  const bg = chosen ? (correct ? colors.success : colors.attention) : reveal && correct ? colors.successSoft : colors.bubble;
+                  const fg = bg === colors.bubble ? colors.text : colors.white;
                   return (
                     <Pressable key={oi} onPress={() => pick(qi, oi)} style={s.option}>
                       <View style={[s.letter, { backgroundColor: bg }]}>

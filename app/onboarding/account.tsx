@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, designTop, font, radius, type } from '../../src/theme';
+import { colors, designTop, focusRing, font, radius, type } from '../../src/theme';
 import { PrimaryButton, Toggle } from '../../src/components/ui';
 import { StepBar } from '../../src/components/Onboarding';
 import { useAppState } from '../../src/state';
@@ -67,7 +67,7 @@ export default function AccountQuestion() {
             Weekly Financial Tips{'\n'}
             <Text style={{ color: colors.muted }}>One short article per week!</Text>
           </Text>
-          <Toggle value={weeklyTips} onChange={setWeeklyTips} />
+          <Toggle label="Weekly Financial Tips" value={weeklyTips} onChange={setWeeklyTips} />
         </View>
       </ScrollView>
       <PrimaryButton
@@ -94,6 +94,7 @@ const s = StyleSheet.create({
   label: { ...type.body12, color: colors.black, marginLeft: 19, marginBottom: 4 },
   input: {
     ...type.body16,
+    ...focusRing,
     height: 51,
     marginHorizontal: 17,
     borderWidth: 2,

@@ -2,7 +2,7 @@ import React from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, designTop, outlinedCard, radius, type } from '../../src/theme';
+import { colors, designTop, radius, type } from '../../src/theme';
 import { images } from '../../src/images';
 import { adviceCards, adviceIntro } from '../../src/data/content';
 
@@ -14,7 +14,7 @@ export default function Advice() {
   return (
     <View style={s.screen}>
       <StatusBar style="dark" />
-      <ScrollView contentContainerStyle={{ paddingTop: designTop(111, insets.top), paddingHorizontal: 16, paddingBottom: 40 }}>
+      <ScrollView contentContainerStyle={{ paddingTop: designTop(111, insets.top), paddingHorizontal: 20, paddingBottom: 40 }}>
         <Text style={type.title24}>Advice</Text>
         <Text style={[type.header16, { color: colors.muted, marginTop: 3, maxWidth: 398 }]}>{adviceIntro}</Text>
 
@@ -37,9 +37,9 @@ export default function Advice() {
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  grid: { marginTop: 44, gap: 49, paddingHorizontal: 2 },
-  row: { flexDirection: 'row', gap: 19 },
-  card: { flex: 1, height: 189, borderRadius: radius.xl, ...outlinedCard, overflow: 'hidden' },
+  grid: { marginTop: 61, gap: 46 },
+  row: { flexDirection: 'row', gap: 20 },
+  card: { flex: 1, height: 189, borderRadius: radius.xl, backgroundColor: colors.fill, overflow: 'hidden' },
   image: { width: '100%', height: 92 },
-  text: { paddingHorizontal: 12, paddingTop: 14 },
+  text: { paddingHorizontal: 12, paddingTop: 20 },
 });

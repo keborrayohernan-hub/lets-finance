@@ -20,7 +20,7 @@ export default function Notifications() {
           {notificationKeys.map((k, i) => (
             <View key={k} style={[s.row, i > 0 && { marginTop: 26 }]}>
               <Text style={[type.header16, { marginBottom: 2 }]}>{k}</Text>
-              <Toggle value={notifications[k]} onChange={() => toggleNotification(k)} />
+              <Toggle label={k} color={colors.brand40} value={notifications[k]} onChange={() => toggleNotification(k)} />
             </View>
           ))}
         </View>

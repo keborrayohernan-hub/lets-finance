@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, designTop, font, outlinedCard, radius, type } from '../../src/theme';
+import { colors, designTop, font, radius, type } from '../../src/theme';
 import { spendingCategories } from '../../src/data/content';
 import { Icon } from '../../src/components/Icon';
 import { TealHeader } from '../../src/components/TealHeader';
@@ -77,8 +77,8 @@ export default function Spendings() {
         <TealHeader designHeight={210} />
         <View style={{ paddingTop: designTop(111, insets.top), paddingHorizontal: 16 }}>
           <Text style={[type.title24, { color: colors.white }]}>Spendings</Text>
-          <Text style={[type.header16, { color: colors.white, marginTop: 3, maxWidth: 290 }]}>
-            Check on how much you were spending this week
+          <Text style={[type.header16, { color: colors.white, marginTop: 3 }]}>
+            Check on how much you were spending{"\n"}this week
           </Text>
         </View>
 
@@ -106,7 +106,7 @@ const s = StyleSheet.create({
     gap: 10,
     padding: 16,
     borderRadius: radius.large,
-    ...outlinedCard,
+    backgroundColor: colors.fill,
   },
   // Laid out at full size (absolute, so the closed wrapper doesn't squash it) to measure its height.
   items: { position: 'absolute', top: 0, left: 0, right: 0, paddingTop: 4 },
@@ -116,9 +116,7 @@ const s = StyleSheet.create({
     gap: 10,
     paddingHorizontal: 16,
     paddingVertical: 16,
-    backgroundColor: colors.white,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.outline,
+    backgroundColor: colors.fill,
   },
   itemAmount: { ...font('regular'), color: colors.black, minWidth: 47, textAlign: 'right' },
 });

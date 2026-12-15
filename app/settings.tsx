@@ -31,14 +31,14 @@ export default function Settings() {
             <Pressable key={r.label} disabled={!r.onPress} onPress={r.onPress} style={[s.row, i > 0 && { marginTop: 47 }]}>
               <Text style={type.header16}>{r.label}</Text>
               {r.value ? (
-                <Text style={[type.body16, { color: colors.black }]}>{r.value}</Text>
+                <Text style={[type.body16, { color: colors.text }]}>{r.value}</Text>
               ) : (
                 <Icon name="forward" color="#1C1B1F" />
               )}
             </Pressable>
           ))}
         </View>
-        <SecondaryButton label="Sign Out" height={49} onPress={() => {
+        <SecondaryButton label="Sign Out" bold height={49} onPress={() => {
             if (router.canDismiss()) router.dismissAll();
             router.replace('/');
           }} style={{ marginTop: 160 }} />

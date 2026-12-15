@@ -33,22 +33,22 @@ export default function Account() {
             <PersonIcon />
           </View>
           <View>
-            <Text style={type.title24}>{name}</Text>
-            <Text style={[type.body14, { color: colors.muted }]}>Member since {persona.memberSince}</Text>
+            <Text style={[type.title24, { color: colors.black }]}>{name}</Text>
+            <Text style={[type.header14, { color: colors.muted }]}>Member since {persona.memberSince}</Text>
           </View>
         </View>
 
         <Text style={[type.header16, { marginTop: 41 }]}>Profile</Text>
         {fields.map(([label, value], i) => (
           <View key={label} style={[s.field, { marginTop: i === 0 ? 28 : i >= 2 ? 46 : 33 }]}>
-            <Text style={[type.body14, { color: colors.black }]}>{label}</Text>
-            <Text style={[type.body12, { color: colors.black, marginTop: 15 }]}>{value}</Text>
+            <Text style={type.body14}>{label}</Text>
+            <Text style={[type.body12, { marginTop: 15 }]}>{value}</Text>
           </View>
         ))}
 
         <View style={{ gap: 25, marginTop: 64 }}>
-          <SecondaryButton label="Edit Profile" height={49} onPress={() => router.push('/onboarding/account?edit=1')} />
-          <SecondaryButton label="Settings" height={48} onPress={() => router.push('/settings')} />
+          <SecondaryButton label="Edit Profile" bold height={49} onPress={() => router.push('/onboarding/account?edit=1')} />
+          <SecondaryButton label="Settings" bold height={48} onPress={() => router.push('/settings')} />
         </View>
       </ScrollView>
     </View>
@@ -58,6 +58,6 @@ export default function Account() {
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   profile: { flexDirection: 'row', alignItems: 'center', gap: 18, marginTop: 31 },
-  avatar: { width: 51, height: 53, borderRadius: 27, backgroundColor: colors.fill, alignItems: 'center', justifyContent: 'center' },
+  avatar: { width: 51, height: 53, borderRadius: 27, backgroundColor: colors.avatar, alignItems: 'center', justifyContent: 'center' },
   field: { borderBottomWidth: 1, borderBottomColor: colors.divider, paddingBottom: 6 },
 });

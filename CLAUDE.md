@@ -1,17 +1,20 @@
 # Let's Finance — project notes for Claude Code
 
-Expo (React Native) app built from the Figma file "FINAL SCREENS (WITH FRAMES)" (page "Redo of Screens",
-file key n2JmSgwrHNPtSiII4X3ABg). It replaced an earlier copy, "Adding AI" (jOyFFWL8e1e1Tbj9wYJZPB); the frame
-ids are the same in both files. A budgeting and money-education app for teens and young adults.
+Expo (React Native) app built from the Figma file "FINAL SCREENS REDO FOR TUES" (page "Redo of Screens",
+file key 0CEem7eZlFbKzWZOMysYrZ), updated 2026-12-15. It replaced "FINAL SCREENS (WITH FRAMES)"
+(n2JmSgwrHNPtSiII4X3ABg) and "Adding AI" (jOyFFWL8e1e1Tbj9wYJZPB); most frame ids are the same. A budgeting and money-education app for teens and young adults.
 The owner (Kelly) is a designer and new to the terminal: explain steps plainly and run commands for her.
 
 ## Stack
 - Expo SDK 54, expo-router 6 (file-based routes in `app/`), TypeScript, react-native-svg.
 - No UI library: styles use the design tokens in `src/theme.ts` (colors, radii, Figma text styles).
-- Final-screens style: background `#FAFAFC`; cards, rows and tiles are white with a 1 pt `#D1D5DB` outline
+- Current style: background `#FAFAFA`; dashboard, transaction and article cards are white with a 1 pt `#D1D5DB` outline
   (`outlinedCard` in `src/theme.ts`); the balance card is `#46A7B9` with a VISA logo; Budget colors each group
-  (Needs `#A0D2DB`/`#6BB9C7`, Savings `#46A7B9`, Wants `#2A646F`). Grey fill stays on secondary buttons,
-  the Articles/Financial Terms switch and the Weekly Tips row.
+  (Needs `#A0D2DB`/`#6BB9C7`, Savings `#46A7B9`, Wants `#2A646F`). Grey fill `#E9E9EB` with no outline: bank rows,
+  Spendings rows, Advice cards, secondary buttons, the Articles/Financial Terms switch and the Weekly Tips row.
+  Question 1 tiles are outlined with no fill. Switches are `#388694` on Notifications, `#A0D2DB` in onboarding.
+- Learn > Financial Terms has a working Search Term box (`searchGlossary` in `app/(tabs)/learn.tsx`).
+- `articles.json` blocks are `h`, `p` or `ul` (`ordered: true` for numbers). Mid-sentence line breaks from Figma were joined.
 - `designTop(y, insets.top)` converts a y position from the 430×932 Figma frames (59 pt status bar)
   into a real-device offset. Keep spacing matched to the Figma values.
 - Font: Aileron, bundled as assets/fonts/Aileron-{Light,Regular,SemiBold,Bold}.ttf (converted from
@@ -47,12 +50,13 @@ been pasted from other terms were rewritten; article titles/authors were matched
 typos were fixed.
 
 ## Current status
-- This folder (~/Desktop/Final Let's Finance App) is the final copy of the project, copied on 2026-12-01
-  from ~/Downloads/lets-finance (without node_modules, .expo, dist, .claude). Kelly wants it uploaded to
-  GitHub and deployed to Vercel.
+- Two copies on Kelly's Mac: ~/Desktop/Final Let's Finance App (linked to GitHub) and ~/Downloads/lets-finance
+  (not a git repo). The 2026-12-15 Figma update was made in Downloads and committed to GitHub through the API,
+  so the Desktop copy is behind. It also has an uncommitted Expo SDK 58 upgrade (package.json, package-lock.json,
+  app.json, NavBar.tsx, ScreenTransition.tsx) that must be kept and combined with this update; NavBar.tsx overlaps.
 - Expo Go on Kelly's iPhone works through the tunnel: `Start Lets Finance.command` (double-click) installs
   `@expo/ngrok` if needed and runs `npx expo start --tunnel --clear`. School Wi-Fi blocks the LAN mode.
-- GitHub (public): https://github.com/keborrayohernan-hub/lets-finance. Since 2026-12-01 this folder is a git
+- GitHub (public): https://github.com/keborrayohernan-hub/lets-finance. Since 2026-12-01 the Desktop copy is a git
   repo linked to it (origin/main), and Kelly commits and pushes with GitHub Desktop (signed in as
   keborrayohernan-hub). Command-line git isn't installed; GitHub Desktop's bundled git is at
   /Applications/GitHub Desktop.app/Contents/Resources/app/git/bin/git (set GIT_EXEC_PATH to its

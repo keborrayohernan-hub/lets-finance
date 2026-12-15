@@ -30,8 +30,8 @@ export default function Transactions() {
           </Text>
 
           {persona.transactionGroups.map((g, gi) => (
-            <View key={g.title} style={{ marginTop: gi === 0 ? 45 : 18 }}>
-              <Text style={[type.header14, s.groupTitle]}>{g.title}</Text>
+            <View key={g.title} style={{ marginTop: gi === 0 ? 45 : 33 }}>
+              <Text style={[type.header14, s.groupTitle, gi === 0 && { color: colors.white }]}>{g.title}</Text>
               <View style={{ gap: 10 }}>
                 {g.items.map((tx) => (
                   <TransactionRow key={tx.merchant + tx.date} tx={tx} />

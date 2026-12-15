@@ -141,9 +141,11 @@ export const adviceCards: { text: string; image: ImageKey }[] = [
 ];
 
 // ---------- Learn (Figma "Article (Lets learn)", 2139:2048) ----------
+export type TextSegment = { t: string; b: boolean };
 export type ArticleBlock =
   | { type: 'h'; size: number; text: string }
-  | { type: 'p'; segments: { t: string; b: boolean }[] };
+  | { type: 'p'; segments: TextSegment[] }
+  | { type: 'ul'; ordered?: boolean; items: TextSegment[][] };
 export type Article = { id: string; title: string; author: string; image: ImageKey; quiz: number; blocks: ArticleBlock[] };
 
 export const articles = articlesJson as unknown as Record<string, Article>;

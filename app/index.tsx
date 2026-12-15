@@ -43,7 +43,7 @@ const s = StyleSheet.create({
   title: { maxWidth: 376 },
   body: { ...type.body16, color: colors.bodyGray, marginTop: 18, maxWidth: 398 },
   art: { alignItems: 'center', marginTop: 59 },
-  // 195 pt circle with a 96 pt bold "$" (Figma "Ellipse" 2093:1284 + 8001:988)
-  circle: { width: 195, height: 195, borderRadius: 97.5, backgroundColor: '#DAEDF1', alignItems: 'center', justifyContent: 'center' },
-  dollar: { ...font('bold'), fontSize: 96, lineHeight: 116, color: colors.text },
+  // 195 pt circle with a 96 pt semibold "$" (Figma "Ellipse" 2093:1284 + 8067:1030)
+  circle: { width: 195, height: 195, borderRadius: 97.5, backgroundColor: colors.brand, alignItems: 'center', justifyContent: 'center' },
+  dollar: { ...font('semibold'), fontSize: 96, lineHeight: 116, color: colors.black },
 });

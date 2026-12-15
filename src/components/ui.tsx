@@ -12,6 +12,7 @@ export function PrimaryButton({
   onPress,
   dark = false,
   inactive = false,
+  large = false,
   style,
 }: {
   label: string;
@@ -20,6 +21,8 @@ export function PrimaryButton({
   dark?: boolean;
   /** Faded look while the form isn't complete. Still tappable, so the screen can explain what's missing. */
   inactive?: boolean;
+  /** 24 pt label ("Start Quiz!"). */
+  large?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
   return (
@@ -29,7 +32,7 @@ export function PrimaryButton({
       onPress={onPress}
       style={({ pressed }) => [s.primary, inactive && s.inactive, pressed && !inactive && s.pressed, style]}
     >
-      <Text style={[s.primaryLabel, dark && { color: colors.text }]}>{label}</Text>
+      <Text style={[s.primaryLabel, large && { fontSize: 24, lineHeight: 32 }, dark && { color: colors.text }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -39,16 +42,19 @@ export function SecondaryButton({
   label,
   onPress,
   height = 40,
+  bold = false,
   style,
 }: {
   label: string;
   onPress: () => void;
   height?: number;
+  /** Account Info and Settings use bold dark text; "Back" is semibold black. */
+  bold?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [s.secondary, { height }, pressed && s.pressed, style]}>
-      <Text style={[type.header16, { color: colors.black }]}>{label}</Text>
+      <Text style={[type.header16, bold ? { ...font('bold'), color: colors.text } : { color: colors.black }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -95,7 +101,7 @@ export function TransactionRow({ tx, style }: { tx: Transaction; style?: StylePr
         </Text>
         <Text style={[type.body12, { color: colors.muted, lineHeight: 17 }]}>{tx.date}</Text>
       </View>
-      <Text style={[type.header18, s.txAmount, { color: positive ? colors.success : colors.attention }]}>
+      <Text style={[type.header18, s.txAmount, { color: positive ? colors.progress : colors.attention }]}>
         {formatAmount(tx.amount)}
       </Text>
     </View>
@@ -103,13 +109,25 @@ export function TransactionRow({ tx, style }: { tx: Transaction; style?: StylePr
 }
 
 /** Simple on/off switch drawn like the Figma toggle (64 × 37, teal track, white knob). */
-export function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) {
+export function Toggle({
+  value,
+  onChange,
+  label,
+  color = colors.brand,
+}: {
+  value: boolean;
+  onChange: (v: boolean) => void;
+  label?: string;
+  /** Track color when on (Notifications uses the darker teal). */
+  color?: string;
+}) {
   return (
     <Pressable
       accessibilityRole="switch"
+      accessibilityLabel={label}
       accessibilityState={{ checked: value }}
       onPress={() => onChange(!value)}
-      style={[s.toggle, { backgroundColor: value ? colors.brand : colors.track }]}
+      style={[s.toggle, { backgroundColor: value ? color : colors.track }]}
     >
       <View style={[s.knob, value ? { right: 6 } : { left: 6 }]} />
     </Pressable>

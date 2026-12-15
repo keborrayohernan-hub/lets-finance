@@ -83,7 +83,7 @@ export const personas: Record<Persona['id'], Persona> = {
     gender: 'Male',
     country: 'United States',
     totalBalance: '$3,163.99',
-    cardLabel: '**** 5467, Exp 02/29',
+    cardLabel: '**** 4560, Exp 05/28',
     checking: '$857.17',
     savings: '$2,290.82',
     goal: {

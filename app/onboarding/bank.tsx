@@ -3,7 +3,7 @@ import { FlatList, Image, Modal, Pressable, ScrollView, StyleSheet, Text, TextIn
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, designTop, font, outlinedCard, radius, type } from '../../src/theme';
+import { colors, designTop, focusRing, font, outlinedCard, radius, type } from '../../src/theme';
 import { PrimaryButton, SecondaryButton } from '../../src/components/ui';
 import { StepBar } from '../../src/components/Onboarding';
 import { Icon } from '../../src/components/Icon';
@@ -165,7 +165,7 @@ const s = StyleSheet.create({
     height: 82,
     marginHorizontal: 12,
     borderRadius: radius.xl,
-    ...outlinedCard,
+    backgroundColor: colors.fill,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
@@ -173,7 +173,7 @@ const s = StyleSheet.create({
   },
   cardError: { borderColor: colors.danger, borderWidth: 2 },
   error: { ...type.body12, color: colors.danger, marginTop: 8, marginLeft: 16 },
-  linked: { borderColor: colors.brand, borderWidth: 2 },
+  linked: { backgroundColor: colors.white, borderColor: colors.brand, borderWidth: 2 },
   badge: { alignItems: 'center', justifyContent: 'center' },
   logoWrap: { overflow: 'hidden', ...outlinedCard, alignItems: 'center', justifyContent: 'center' },
   badgeText: { ...font('bold'), color: colors.white },
@@ -190,6 +190,7 @@ const s = StyleSheet.create({
   sheetHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   search: {
     ...type.body16,
+    ...focusRing,
     height: 46,
     flexShrink: 0,
     marginTop: 16,

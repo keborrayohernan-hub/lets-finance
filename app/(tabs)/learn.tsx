@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, designTop, font, outlinedCard, radius, type } from '../../src/theme';
+import { colors, designTop, font, noFocusRing, outlinedCard, radius, type } from '../../src/theme';
 import { images } from '../../src/images';
+import { Icon } from '../../src/components/Icon';
 import { ArticleCard, articleSections, featuredArticle, glossary } from '../../src/data/content';
 
 type Mode = 'articles' | 'terms';
@@ -17,10 +18,10 @@ export default function Learn() {
   return (
     <View style={s.screen}>
       <StatusBar style="dark" />
-      <ScrollView contentContainerStyle={{ paddingTop: designTop(111, insets.top), paddingBottom: 40 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingTop: designTop(111, insets.top), paddingBottom: 40 }}>
         <View style={{ paddingHorizontal: 22 }}>
           <Text style={type.title24}>Let’s Learn!</Text>
-          <Text style={[type.header16, s.subtitle]}>
+          <Text style={[type.header16, s.subtitle, mode === 'terms' && { color: colors.muted }]}>
             {mode === 'articles'
               ? 'Here are some articles to help you understand finances better.'
               : 'Here are some financial terms to help you familiarize with their meanings.'}
@@ -53,16 +54,16 @@ function Articles() {
   const open = (c: ArticleCard) => router.push(`/article/${c.articleId}`);
   return (
     <View style={{ paddingHorizontal: 20 }}>
-      <Text style={[type.title24, s.sectionTitle, { marginTop: 24 }]}>Article of The Week!</Text>
+      <Text style={[type.title24, s.sectionTitle, { marginTop: 58 }]}>Article of The Week!</Text>
       <Pressable onPress={() => open(featuredArticle)} style={s.featured}>
         <Image source={images[featuredArticle.image]} style={s.featuredImage} resizeMode="cover" />
         <Text style={[type.header14, { marginTop: 16 }]}>{featuredArticle.title}</Text>
         <Text style={[type.body12, { marginTop: 11 }]}>{featuredArticle.author}</Text>
       </Pressable>
 
-      {articleSections.map((sec) => (
+      {articleSections.map((sec, si) => (
         <View key={sec.title}>
-          <Text style={[type.title24, s.sectionTitle, { marginTop: 49 }]}>{sec.title}</Text>
+          <Text style={[type.title24, s.sectionTitle, { marginTop: si === 0 ? 29 : 35 }]}>{sec.title}</Text>
           <View style={s.cardRow}>
             {sec.cards.map((c) => (
               <Pressable key={c.articleId} onPress={() => open(c)} style={s.card}>
@@ -78,27 +79,77 @@ function Articles() {
   );
 }
 
+/** Terms whose name matches; if none do, terms whose definition mentions the words. */
+function searchGlossary(query: string) {
+  const q = query.trim().toLowerCase();
+  const all = glossary.flatMap((r) => r.sections);
+  const pick = (key: 'term' | 'definition') =>
+    all
+      .map((sec) => ({ ...sec, terms: sec.terms.filter((t) => t[key].toLowerCase().includes(q)) }))
+      .filter((sec) => sec.terms.length > 0);
+  const byName = pick('term');
+  return byName.length ? byName : pick('definition');
+}
+
 function Terms() {
   const [range, setRange] = useState(0);
-  const g = glossary[range];
+  const [query, setQuery] = useState('');
+  const [focused, setFocused] = useState(false);
+  const searching = query.trim() !== '';
+  const sections = useMemo(() => (searching ? searchGlossary(query) : glossary[range].sections), [searching, query, range]);
   return (
     <View>
-      <Text style={[type.title24, { marginTop: 27, paddingHorizontal: 20 }]}>Financial Terms!</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
-        {glossary.map((r, i) => (
-          <Pressable key={r.range} onPress={() => setRange(i)} style={[s.chip, i === range && { backgroundColor: colors.brand, borderColor: colors.brand }]}>
-            <Text style={[s.chipLabel, i === range && { color: colors.white }]}>{r.range.replace('-', '–')}</Text>
+      <Text style={[type.header18, { marginTop: 40, marginLeft: 25 }]}>Search Term</Text>
+      <View style={[s.search, focused && { borderColor: colors.brand50 }]}>
+        <Icon name="search" color={colors.border} />
+        <TextInput
+          accessibilityLabel="Search Term"
+          value={query}
+          onChangeText={setQuery}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          autoCorrect={false}
+          returnKeyType="search"
+          style={s.searchInput}
+        />
+        {searching && (
+          <Pressable accessibilityRole="button" accessibilityLabel="Clear search" hitSlop={10} onPress={() => setQuery('')}>
+            <Text style={[type.body12, { color: colors.muted }]}>Clear</Text>
           </Pressable>
-        ))}
+        )}
+      </View>
+      <Text style={[type.title24, { marginTop: 28, paddingHorizontal: 20 }]}>Financial Terms!</Text>
+      <ScrollView horizontal keyboardShouldPersistTaps="handled" showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
+        {glossary.map((r, i) => {
+          // A search looks through every letter, so no range is highlighted. Picking one ends the search.
+          const selected = !searching && i === range;
+          return (
+            <Pressable
+              key={r.range}
+              accessibilityRole="button"
+              accessibilityState={{ selected }}
+              onPress={() => {
+                setQuery('');
+                setRange(i);
+              }}
+              style={[s.chip, selected && { backgroundColor: colors.brand, borderColor: colors.brand }]}
+            >
+              <Text style={[type.header14, selected && { color: colors.white }]}>{r.range.replace('-', '–')}</Text>
+            </Pressable>
+          );
+        })}
       </ScrollView>
       <View style={{ paddingHorizontal: 30 }}>
-        {g.sections.map((sec) => (
+        {sections.length === 0 && (
+          <Text style={[type.body14, { color: colors.muted, marginTop: 26 }]}>No terms match “{query.trim()}”.</Text>
+        )}
+        {sections.map((sec) => (
           <View key={sec.letter} style={{ marginTop: 26 }}>
             <Text style={type.title24}>{sec.letter}</Text>
-            {sec.terms.map((t) => (
-              <View key={t.term} style={{ marginTop: 22, paddingLeft: 9 }}>
-                <Text style={type.header16}>{t.term}</Text>
-                <Text style={[type.body12, s.definition]}>{t.definition}</Text>
+            {sec.terms.map((t, ti) => (
+              <View key={t.term} style={{ marginTop: ti === 0 ? 22 : 36, paddingLeft: 9 }}>
+                <Text style={type.header18}>{t.term}</Text>
+                <Text style={[type.body14, s.definition]}>{t.definition}</Text>
               </View>
             ))}
           </View>
@@ -110,7 +161,7 @@ function Terms() {
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  subtitle: { color: colors.muted, marginTop: 3, maxWidth: 338, minHeight: 36 },
+  subtitle: { marginTop: 3, maxWidth: 338, minHeight: 36 },
   segment: {
     marginTop: 25,
     width: 342,
@@ -127,8 +178,7 @@ const s = StyleSheet.create({
   featured: {
     width: 314,
     maxWidth: '100%',
-    height: 221,
-    marginTop: 11,
+    height: 222,
     borderRadius: radius.xl,
     ...outlinedCard,
     borderWidth: 2,
@@ -141,8 +191,23 @@ const s = StyleSheet.create({
   cardImage: { width: '100%', height: 91 },
   cardTitle: { paddingHorizontal: 6, marginTop: 9 },
   cardAuthor: { color: colors.text, paddingHorizontal: 6, position: 'absolute', bottom: 22, left: 0, right: 0 },
-  chips: { gap: 17, paddingHorizontal: 20, paddingTop: 29, paddingBottom: 4 },
-  chip: { width: 98, height: 37, borderRadius: radius.circular, ...outlinedCard, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  chipLabel: { ...font('semibold'), fontSize: 14, color: colors.text },
-  definition: { marginTop: 11, maxWidth: 360, lineHeight: 17 },
+  chips: { gap: 20, paddingHorizontal: 20, paddingTop: 40 },
+  chip: { minWidth: 99, height: 37, borderRadius: radius.xl, borderWidth: 2, borderColor: colors.outline, alignItems: 'center', justifyContent: 'center' },
+  search: {
+    marginTop: 12,
+    marginLeft: 20,
+    marginRight: 20,
+    maxWidth: 349,
+    height: 33,
+    borderWidth: 2,
+    borderColor: colors.border,
+    borderRadius: radius.xl,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingLeft: 7,
+    paddingRight: 12,
+  },
+  searchInput: { ...font('regular'), fontSize: 16, color: colors.text, flex: 1, minWidth: 0, height: '100%', paddingVertical: 0, ...noFocusRing },
+  definition: { marginTop: 9, maxWidth: 371 },
 });

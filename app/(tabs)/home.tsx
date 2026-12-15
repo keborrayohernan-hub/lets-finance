@@ -56,7 +56,7 @@ export default function Home() {
           ) : (
             <>
               <Goal persona={persona} style={{ marginTop: 56 }} />
-              <Accounts persona={persona} style={{ marginTop: 16 }} />
+              <Accounts persona={persona} style={{ marginTop: 16 }} gap={15} />
               <Recent persona={persona} onSeeAll={() => router.push('/transactions')} />
               <PaydayRow persona={persona} onArticle={() => router.push('/article/beginner')} />
             </>
@@ -96,11 +96,11 @@ function UpcomingPayments({ persona }: { persona: Persona }) {
   );
 }
 
-function Accounts({ persona, style }: { persona: Persona; style?: object }) {
+function Accounts({ persona, style, gap = 35 }: { persona: Persona; style?: object; gap?: number }) {
   return (
     <View style={[{ marginTop: 51 }, style]}>
       <SectionTitle>Accounts</SectionTitle>
-      <View style={s.twoUp}>
+      <View style={[s.twoUp, { gap }]}>
         {[
           ['Checking Account', persona.checking],
           ['Savings Account', persona.savings],

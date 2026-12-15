@@ -1,6 +1,6 @@
 # Let's Finance (Expo)
 
-An Expo (React Native) build of every screen on the **Redo of Screens** page of the "FINAL SCREENS (WITH FRAMES)" Figma file. It uses the design's colors, type styles, spacing, icons and images.
+An Expo (React Native) build of every screen on the **Redo of Screens** page of the "FINAL SCREENS REDO FOR TUES" Figma file. It uses the design's colors, type styles, spacing, icons and images.
 
 ## Run it
 
@@ -66,6 +66,8 @@ These were fixed in the app. The Figma file itself is unchanged.
 - **Quiz questions:** quiz 3 Q5 and quiz 4 Q4 had questions pasted in from other quizzes, so their text was rewritten to match their answer choices.
 - **Glossary:** APR, ATM, BNPL, Deductible, Interest and Scam had definitions copied from other terms. Each now has its own definition.
 - **Articles:** two article pages had the wrong title or author. They now match their cards.
+- **Sentences and lists:** the Figma text breaks some article sentences in the middle to fit the frame. They're joined in the app, and the bulleted and numbered lists are real lists.
 - **Typos:** "You're Almost There", "recommend", "Necessities", "than usual" and a few others.
 - **Sofia's transactions:** the dashboard and the Transactions screen show different amounts. Both now use the dashboard amounts.
+- **Search Term (Financial Terms):** Figma shows the empty box. In the app it searches every term A–W as you type: names first, then definitions if no name matches.
 - **Added behavior:** the design had no selected or answered states, so these use the design's own colors. Selected answers turn brand teal. Quiz answers turn green (`#669C63`) when right and salmon (`#F59F99`) when wrong.

@@ -15,7 +15,7 @@ const TABS: { route: string; label: string; icon: IconName }[] = [
 /** Screens that live under a tab without having their own button. */
 const PARENT_TAB: Record<string, string> = {
   advice: 'spendings',
-  transactions: 'home',
+  transactions: 'spendings',
   'quiz/[id]': 'learn',
 };
 

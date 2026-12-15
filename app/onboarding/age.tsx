@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, designTop, font, outlinedCard, radius, type } from '../../src/theme';
+import { colors, designTop, focusRing, font, noFocusRing, outlinedCard, radius, type } from '../../src/theme';
 import { PrimaryButton } from '../../src/components/ui';
 import { OptionTile, StepBar } from '../../src/components/Onboarding';
 import { AgeGroup, useAppState } from '../../src/state';
@@ -22,13 +22,16 @@ function formatMoney(input: string) {
 
 /** "$" text field used for the goal amounts. */
 function MoneyInput({ value, onChange, label, error }: { value: string; onChange: (s: string) => void; label: string; error?: boolean }) {
+  const [focused, setFocused] = useState(false);
   return (
-    <View style={[s.moneyField, error && s.fieldError]}>
+    <View style={[s.moneyField, focused && { borderColor: colors.brand50 }, error && s.fieldError]}>
       <Text style={s.dollar}>$</Text>
       <TextInput
         accessibilityLabel={label}
         value={value}
         onChangeText={(v) => onChange(formatMoney(v))}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         placeholder="0"
         placeholderTextColor={colors.secondary}
         keyboardType="decimal-pad"
@@ -171,6 +174,7 @@ const s = StyleSheet.create({
   detailLabel: { ...type.body14, color: colors.muted, marginTop: 14, marginBottom: 6 },
   textInput: {
     ...type.body16,
+    ...focusRing,
     height: 48,
     borderWidth: 2,
     borderColor: colors.border,
@@ -192,5 +196,5 @@ const s = StyleSheet.create({
   error: { ...type.body12, color: colors.danger, marginTop: 8, marginLeft: 4 },
   summary: { ...type.body12, color: colors.danger, textAlign: 'center', marginTop: 10 },
   dollar: { ...type.header16, color: colors.muted, marginRight: 4 },
-  moneyInput: { ...type.body16, flex: 1, height: '100%', outlineWidth: 0 },
+  moneyInput: { ...type.body16, flex: 1, height: '100%', ...noFocusRing },
 });

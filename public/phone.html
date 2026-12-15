@@ -84,10 +84,10 @@
     window.addEventListener('resize', fit);
     fit();
 
-    // White status bar text on screens with a teal header, dark everywhere else.
+    // White status bar text on screens with a teal header or a dark photo, dark everywhere else.
     const frame = document.getElementById('app');
     const status = document.getElementById('status');
-    const LIGHT = ['/home', '/spendings', '/transactions'];
+    const LIGHT = ['/home', '/spendings', '/transactions', '/article/college', '/article/teen_saving'];
     setInterval(() => {
       let path = '/';
       try { path = frame.contentWindow.location.pathname; } catch (e) {}
